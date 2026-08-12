@@ -1,20 +1,25 @@
 import { useState } from 'react'
 import type { ChangeEvent } from 'react'
 import { categories } from '../data/categories';
+import type {Activity} from '../types'
 
 
 export default function Form() {
 
-    const [activity,setActivity] = useState({
+    const [activity,setActivity] = useState<Activity>({
         category: 1,
         name: '',
         calories:0
     })
 
     const handleChange = (e: ChangeEvent<HTMLSelectElement> | ChangeEvent<HTMLInputElement>) =>{
+
+        const isNumberField = ['category','calories'].includes(e.target.id)
+        console.log(isNumberField)
+
         setActivity({
             ...activity,
-            [e.target.id] : e.target.value
+            [e.target.id] : isNumberField ? +e.target.value : e.target.value
         })
         console.log(e.target.id)
     }
