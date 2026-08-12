@@ -1,17 +1,20 @@
 import { useState } from 'react'
 import type { ChangeEvent } from 'react'
+import type { SubmitEvent } from 'react'
 import { categories } from '../data/categories';
 import type {Activity} from '../types'
 
 
 export default function Form() {
 
+    /* State */
     const [activity,setActivity] = useState<Activity>({
         category: 1,
         name: '',
         calories:0
     })
 
+    /* Functions */
     const isValidActivity =()=>{
         const {name,calories} = activity
         return name.trim() !== '' && calories > 0
@@ -19,17 +22,22 @@ export default function Form() {
 
     const handleChange = (e: ChangeEvent<HTMLSelectElement> | ChangeEvent<HTMLInputElement>) =>{
         const isNumberField = ['category','calories'].includes(e.target.id)
-        console.log(isNumberField)
         setActivity({
             ...activity,
             [e.target.id] : isNumberField ? +e.target.value : e.target.value
         })
-        console.log(e.target.id)
+    }
+
+    const handleSubmit = (e: SubmitEvent<HTMLFormElement>) =>{
+        e.preventDefault()
+        console.log('Submit..')
     }
 
 
+
+
   return (
-    <form className="space-y-5 bg-white shadow p-5 rounded-lg">
+    <form className="space-y-5 bg-white shadow p-5 rounded-lg" onSubmit={handleSubmit}>
 
         {/* Category */}
         <div className="grid grid-cols-1 gap-3">
