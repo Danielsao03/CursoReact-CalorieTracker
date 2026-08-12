@@ -12,11 +12,14 @@ export default function Form() {
         calories:0
     })
 
-    const handleChange = (e: ChangeEvent<HTMLSelectElement> | ChangeEvent<HTMLInputElement>) =>{
+    const isValidActivity =()=>{
+        const {name,calories} = activity
+        return name.trim() !== '' && calories > 0
+    }
 
+    const handleChange = (e: ChangeEvent<HTMLSelectElement> | ChangeEvent<HTMLInputElement>) =>{
         const isNumberField = ['category','calories'].includes(e.target.id)
         console.log(isNumberField)
-
         setActivity({
             ...activity,
             [e.target.id] : isNumberField ? +e.target.value : e.target.value
@@ -72,8 +75,9 @@ export default function Form() {
 
         <input 
             type="submit"
-            className='bg-gray-800 hover:bg-gray-900 w-full p-2 font-bold uppercase text-white cursor-pointer'
-            value="Submit" />
+            className='bg-gray-800 hover:bg-gray-900 w-full p-2 font-bold uppercase text-white cursor-pointer disabled:opacity-10'
+            value="Submit" 
+            disabled={!isValidActivity()}/>
     </form>
   )
 }
