@@ -1,18 +1,20 @@
 import { useState } from 'react'
-import type { ChangeEvent } from 'react'
+import {v4 as uuidv4} from 'uuid'
+import type { ChangeEvent, Dispatch } from 'react'
 import type { SubmitEvent } from 'react'
 import { categories } from '../data/categories';
 import type {Activity} from '../types'
+import type { ActivityActions } from '../reducers/activityReducer';
 
+type FormProps = {
+    dispatch: Dispatch<ActivityActions>
+}
 
-export default function Form() {
+const initialState : Activity = {id:uuidv4(),category: 1, name: '',calories:0}
+export default function Form({dispatch}:FormProps) {
 
     /* State */
-    const [activity,setActivity] = useState<Activity>({
-        category: 1,
-        name: '',
-        calories:0
-    })
+    const [activity,setActivity] = useState<Activity>(initialState)
 
     /* Functions */
     const isValidActivity =()=>{
@@ -30,11 +32,9 @@ export default function Form() {
 
     const handleSubmit = (e: SubmitEvent<HTMLFormElement>) =>{
         e.preventDefault()
-        console.log('Submit..')
+        dispatch({type:'save-activity',payload:{newActivity:activity}})
+        setActivity({...initialState,id:uuidv4()})
     }
-
-
-
 
   return (
     <form className="space-y-5 bg-white shadow p-5 rounded-lg" onSubmit={handleSubmit}>

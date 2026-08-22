@@ -3,7 +3,8 @@ export type Category = {
     name: string;
 }
 
-export type Activity={
+export type Activity = {
+    id:string
     category: number,
     name: string,
     calories:number
